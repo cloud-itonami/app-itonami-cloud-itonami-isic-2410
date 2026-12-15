@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-2410
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.steelworksadvisor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-2410")
+  (:iri-base "https://itonami.cloud/ns/steelworks-advisor#")
+
+  (class :steelworks-advisor/HeatBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:steelworks-advisor/DomainGovernedArtifact])
+    (:primary-key :steelworks-advisor/entityId)
+    (:required [:steelworks-advisor/entityId :steelworks-advisor/heatId :steelworks-advisor/intakeTimestamp :steelworks-advisor/ironGrade :steelworks-advisor/massTonnes :steelworks-advisor/furnaceId :steelworks-advisor/isApproved])
+    (:invariant "A HeatBatch must have a registered FurnaceStation and pass initial iron-grade verification before entering the smelting phase.")
+    (:meaning "Supervises heat batch intake and enforces jurisdiction-specific mill-rules before smelting."))
+
+  (class :steelworks-advisor/QualityScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:steelworks-advisor/DomainGovernedArtifact])
+    (:primary-key :steelworks-advisor/entityId)
+    (:required [:steelworks-advisor/entityId :steelworks-advisor/screeningId :steelworks-advisor/screeningTimestamp :steelworks-advisor/defectCount :steelworks-advisor/screeningResult :steelworks-advisor/inspectorId :steelworks-advisor/isCertified])
+    (:invariant "A QualityScreening must record defectCount and screeningResult before a MillCert can be issued.")
+    (:meaning "Enforces casting quality thresholds and defect screening criteria before certifying a batch."))
+
+  (class :steelworks-advisor/MillCert
+    (:extends [:kotoba/Resource])
+    (:implements [:steelworks-advisor/DomainGovernedArtifact])
+    (:primary-key :steelworks-advisor/entityId)
+    (:required [:steelworks-advisor/entityId :steelworks-advisor/certId :steelworks-advisor/issuedTimestamp :steelworks-advisor/jurisdiction :steelworks-advisor/certGrade :steelworks-advisor/validityDays :steelworks-advisor/isActive])
+    (:invariant "A MillCert requires a linked QualityScreening with isCertified=true and a valid jurisdiction match.")
+    (:meaning "Validates jurisdictional mill-rules and issues the final mill certificate for qualified steel."))
+
+  (class :steelworks-advisor/RobotBlockDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:steelworks-advisor/DomainGovernedArtifact])
+    (:primary-key :steelworks-advisor/entityId)
+    (:required [:steelworks-advisor/entityId :steelworks-advisor/dispatchId :steelworks-advisor/dispatchTimestamp :steelworks-advisor/robotId :steelworks-advisor/targetZone :steelworks-advisor/payloadTonnes :steelworks-advisor/isCompleted])
+    (:invariant "A RobotBlockDispatch must reference an active RobotId and a valid targetZone before execution.")
+    (:meaning "Coordinates robot block-dispatch scheduling and ensures safe payload handling within the steelworks."))
+
+  (class :steelworks-advisor/FurnaceStation
+    (:extends [:kotoba/Resource])
+    (:implements [:steelworks-advisor/DomainGovernedArtifact])
+    (:primary-key :steelworks-advisor/entityId)
+    (:required [:steelworks-advisor/entityId :steelworks-advisor/stationId :steelworks-advisor/capacityTonnes :steelworks-advisor/lastMaintenance :steelworks-advisor/operationalStatus :steelworks-advisor/isOnline])
+    (:invariant "An AuditLedgerEntry must have isImmutable=true once recorded and cannot be modified after sealing.")
+    (:meaning "Ensures immutability and traceability of all governance decisions recorded in the audit ledger."))
+
+  (class :steelworks-advisor/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:steelworks-advisor/DomainGovernedArtifact])
+    (:primary-key :steelworks-advisor/entityId)
+    (:required [:steelworks-advisor/entityId :steelworks-advisor/entryId :steelworks-advisor/recordedTimestamp :steelworks-advisor/actorId :steelworks-advisor/actionType :steelworks-advisor/governorVerdict :steelworks-advisor/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail entry recording governance decisions and state transitions."))
+
+  (relation :steelworks-advisor/heatBatchHasQualityScreening
+    (:from :steelworks-advisor/HeatBatch)
+    (:to :steelworks-advisor/QualityScreening)
+    (:foreign-key :steelworks-advisor/entityId))
+
+  (relation :steelworks-advisor/qualityScreeningYieldsMillCert
+    (:from :steelworks-advisor/QualityScreening)
+    (:to :steelworks-advisor/MillCert)
+    (:foreign-key :steelworks-advisor/entityId))
+
+  (relation :steelworks-advisor/heatBatchProcessedAtFurnace
+    (:from :steelworks-advisor/HeatBatch)
+    (:to :steelworks-advisor/FurnaceStation)
+    (:foreign-key :steelworks-advisor/entityId))
+
+  (relation :steelworks-advisor/robotBlockDispatchHandlesHeatBatch
+    (:from :steelworks-advisor/RobotBlockDispatch)
+    (:to :steelworks-advisor/HeatBatch)
+    (:foreign-key :steelworks-advisor/entityId))
+
+  (relation :steelworks-advisor/auditLedgerEntryRecordsAction
+    (:from :steelworks-advisor/AuditLedgerEntry)
+    (:to :steelworks-advisor/MillCert)
+    (:foreign-key :steelworks-advisor/entityId))
+
+  (action :steelworks-advisor/register-heat-intake
+    (:target :steelworks-advisor/HeatBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new raw iron heat batch into the steelworks pipeline for smelting."))
+
+  (action :steelworks-advisor/perform-quality-screening
+    (:target :steelworks-advisor/QualityScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a casting or defect screening on a heat batch and records results."))
+
+  (action :steelworks-advisor/issue-mill-cert
+    (:target :steelworks-advisor/MillCert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and issues a mill certificate for a quality-certified steel batch."))
+
+  (action :steelworks-advisor/dispatch-robot-block
+    (:target :steelworks-advisor/RobotBlockDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedules and dispatches a robot unit to transport steel blocks within the facility."))
+
+  (action :steelworks-advisor/record-audit-entry
+    (:target :steelworks-advisor/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable governance audit entry to the ledger for traceability."))
+
+)
