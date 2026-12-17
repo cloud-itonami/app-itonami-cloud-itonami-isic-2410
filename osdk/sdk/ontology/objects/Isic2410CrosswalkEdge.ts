@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HeatBatch } from './HeatBatch.js';
+import type { Isic2410ConceptNode } from './Isic2410ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FurnaceStation {
+export namespace Isic2410CrosswalkEdge {
   export type PropertyKeys =
-    | 'capacityTonnes'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'lastMaintenance'
-    | 'operationalStatus'
-    | 'stationId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly heatBatch: $SingleLinkAccessor<HeatBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2410ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityTonnes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityTonnes: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace FurnaceStation {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace FurnaceStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'MappingRelation'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenance: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly stationId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace FurnaceStation {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FurnaceStation, FurnaceStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2410CrosswalkEdge, Isic2410CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FurnaceStation.Props = keyof FurnaceStation.Props,
-  > = $Osdk.Instance<FurnaceStation, OPTIONS, K>;
+    K extends keyof Isic2410CrosswalkEdge.Props = keyof Isic2410CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2410CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FurnaceStation.Props = keyof FurnaceStation.Props,
+    K extends keyof Isic2410CrosswalkEdge.Props = keyof Isic2410CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FurnaceStation extends $ObjectTypeDefinition {
+export interface Isic2410CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FurnaceStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2410CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FurnaceStation.ObjectSet;
-    props: FurnaceStation.Props;
-    linksType: FurnaceStation.Links;
-    strictProps: FurnaceStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'FurnaceStation';
-    description: 'A physical furnace station in the steelworks where heats are processed.';
-    displayName: 'Furnace Station';
+    objectSet: Isic2410CrosswalkEdge.ObjectSet;
+    props: Isic2410CrosswalkEdge.Props;
+    linksType: Isic2410CrosswalkEdge.Links;
+    strictProps: Isic2410CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2410CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2410 concepts to external registries.';
+    displayName: 'ISIC-2410 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface FurnaceStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      heatBatch: $ObjectMetadata.Link<HeatBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic2410ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityTonnes'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityTonnes: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface FurnaceStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface FurnaceStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'MappingRelation'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenance'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenance: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationId'
+       *   display name: 'TargetConceptCode'
        */
-      stationId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface FurnaceStation extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.FurnaceStation';
+    rid: 'ri.Isic2410CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FurnaceStation = {
+export const Isic2410CrosswalkEdge = {
   type: 'object',
-  apiName: 'FurnaceStation',
+  apiName: 'Isic2410CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FurnaceStation',
+    rid: 'ri.Isic2410CrosswalkEdge',
   },
-} satisfies FurnaceStation & { internalDoNotUseMetadata: { rid: string } } as FurnaceStation;
+} satisfies Isic2410CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2410CrosswalkEdge;

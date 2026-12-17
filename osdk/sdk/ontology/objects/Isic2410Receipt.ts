@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HeatBatch } from './HeatBatch.js';
-import type { MillCert } from './MillCert.js';
+import type { Isic2410SchemeEntry } from './Isic2410SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityScreening {
+export namespace Isic2410Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'defectCount'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inspectorId'
-    | 'isCertified'
-    | 'screeningId'
-    | 'screeningResult'
-    | 'screeningTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly heatBatch: $SingleLinkAccessor<HeatBatch>;
-    readonly millCerts: MillCert.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic2410SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace QualityScreening {
     /**
      *   property status: active
      *
-     *   display name: 'DefectCount'
-     */
-    readonly defectCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace QualityScreening {
     /**
      *   property status: active
      *
-     *   display name: 'InspectorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'ReceiptId'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningResult'
+     *   display name: 'RootCid'
      */
-    readonly screeningResult: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningTimestamp'
+     *   display name: 'SchemeEntryId'
      */
-    readonly screeningTimestamp: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace QualityScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityScreening, QualityScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2410Receipt, Isic2410Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityScreening.Props = keyof QualityScreening.Props,
-  > = $Osdk.Instance<QualityScreening, OPTIONS, K>;
+    K extends keyof Isic2410Receipt.Props = keyof Isic2410Receipt.Props,
+  > = $Osdk.Instance<Isic2410Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityScreening.Props = keyof QualityScreening.Props,
+    K extends keyof Isic2410Receipt.Props = keyof Isic2410Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityScreening extends $ObjectTypeDefinition {
+export interface Isic2410Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2410Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityScreening.ObjectSet;
-    props: QualityScreening.Props;
-    linksType: QualityScreening.Links;
-    strictProps: QualityScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'QualityScreening';
-    description: 'A casting or quality-defect screening record associated with a heat batch.';
-    displayName: 'Quality Screening';
+    objectSet: Isic2410Receipt.ObjectSet;
+    props: Isic2410Receipt.Props;
+    linksType: Isic2410Receipt.Links;
+    strictProps: Isic2410Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic2410Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-2410.';
+    displayName: 'ISIC-2410 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface QualityScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      heatBatch: $ObjectMetadata.Link<HeatBatch, false>;
-      millCerts: $ObjectMetadata.Link<MillCert, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic2410SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface QualityScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DefectCount'
-       */
-      defectCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface QualityScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InspectorId'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'ReceiptId'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningId'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningResult'
+       *   display name: 'RootCid'
        */
-      screeningResult: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningTimestamp'
+       *   display name: 'SchemeEntryId'
        */
-      screeningTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface QualityScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityScreening';
+    rid: 'ri.Isic2410Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityScreening = {
+export const Isic2410Receipt = {
   type: 'object',
-  apiName: 'QualityScreening',
+  apiName: 'Isic2410Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityScreening',
+    rid: 'ri.Isic2410Receipt',
   },
-} satisfies QualityScreening & { internalDoNotUseMetadata: { rid: string } } as QualityScreening;
+} satisfies Isic2410Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic2410Receipt;
